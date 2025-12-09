@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jemerson Level Up Code | RataoXJ6 - WebDev & Gamer Pro</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ---------------------------------- */
+    /* VARIÁVEIS E ESTILOS BASE */
+    /* ---------------------------------- */
+    :root {
+      --cor-neon: #39ff14;
+      /* Verde Neon */
+      --cor-fundo: #020407;
+      /* Fundo mais escuro/azul marinho */
+      --cor-texto: #eaf0f6;
+      --cor-secundaria: #0c121b;
+      /* Cinza azulado escuro */
+      --font-display: 'Orbitron', sans-serif;
+      /* Para títulos */
+      --font-text: 'Rajdhani', sans-serif;
+      /* Para corpo */
+      --sombra-neon: 0 0 8px var(--cor-neon), 0 0 15px rgba(57, 255, 20, 0.4);
+    }
+
+    /* CURSOR DE MIRA PERSONALIZADO */
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: var(--font-text);
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2" fill="none" stroke="none"/><line x1="16" y1="0" x2="16" y2="8" stroke="%2339ff14" stroke-width="2"/><line x1="16" y1="24" x2="16" y2="32" stroke="%2339ff14" stroke-width="2"/><line x1="0" y1="16" x2="8" y2="16" stroke="%2339ff14" stroke-width="2"/><line x1="24" y1="16" x2="32" y2="16" stroke="%2339ff14" stroke-width="2"/></svg>') 16 16, crosshair;
+    }
+
+    /* Efeito de Fundo de Grade sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(to right, rgba(57, 255, 20, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    /* Títulos */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.2em;
+      text-align: center;
+      margin-bottom: 50px;
+      color: var(--cor-neon);
+      text-shadow: var(--sombra-neon);
+      letter-spacing: 2px;
+    }
+
+    .neon-text {
+      color: var(--cor-neon);
+      text-shadow: var(--sombra-neon);
+    }
+
+    /* ---------------------------------- */
+    /* HEADER E NAVEGAÇÃO */
+    /* ---------------------------------- */
+    .header {
+      background-color: rgba(2, 4, 7, 0.95);
+      backdrop-filter: blur(5px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid var(--cor-neon);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6em;
+      color: var(--cor-neon);
+      text-shadow: var(--sombra-neon);
+      letter-spacing: 3px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    .nav-link {
+      color: var(--cor-texto);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      text-transform: uppercase;
+      font-family: var(--font-text);
+    }
+
+    .nav-link:hover {
+      color: white;
+      text-shadow: 0 0 10px var(--cor-neon);
+    }
+
+    .nav-link.destaque-link {
+      border: 1px solid var(--cor-neon);
+      box-shadow: var(--sombra-neon);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 5px var(--cor-neon);
+      }
+
+      50% {
+        box-shadow: 0 0 15px var(--cor-neon);
+      }
+
+      100% {
+        box-shadow: 0 0 5px var(--cor-neon);
+      }
+    }
+
+    /* ---------------------------------- */
+    /* HERO / BIO (Efeito Terminal) */
+    /* ---------------------------------- */
+    .hero-section {
+      text-align: center;
+      padding: 120px 0 80px;
+      border-bottom: 3px dashed var(--cor-neon);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 4em;
+      margin-bottom: 10px;
+      letter-spacing: 5px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-text);
+      font-size: 1.4em;
+      color: #ccc;
+      margin-top: 0;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+
+      /* PROPRIEDADES PARA O EFEITO DE DIGITAÇÃO */
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    @keyframes blink {
+
+      from,
+      to {
+        border-color: transparent
+      }
+
+      50% {
+        border-color: var(--cor-neon);
+      }
+    }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .bio-card {
+      background-color: var(--cor-secundaria);
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      text-align: left;
+    }
+
+    .bio-card:hover {
+      transform: scale(1.02);
+      border-color: var(--cor-neon);
+      box-shadow: 0 0 30px rgba(57, 255, 20, 0.5);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      color: var(--cor-neon);
+      margin-top: 0;
+      border-bottom: 1px solid var(--cor-neon);
+      padding-bottom: 5px;
+      text-shadow: 0 0 5px var(--cor-neon);
+    }
+
+    /* ---------------------------------- */
+    /* SEÇÃO DESTAQUES (Vídeos e Likes) */
+    /* ---------------------------------- */
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .video-card {
+      background-color: var(--cor-secundaria);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--cor-secundaria);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px) rotateZ(1deg);
+      border-color: var(--cor-neon);
+      box-shadow: var(--sombra-neon);
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 200px;
+      display: block;
+      border: none;
+    }
+
+    .video-title {
+      font-family: var(--font-display);
+      padding: 15px;
+      margin: 0;
+      text-align: center;
+      font-size: 1em;
+      color: var(--cor-texto);
+      border-top: 1px solid rgba(57, 255, 20, 0.1);
+    }
+
+    /* Barra de Engajamento e Likes */
+    .video-engagement {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 15px;
+      border-top: 1px solid rgba(57, 255, 20, 0.15);
+    }
+
+    .like-button {
+      color: var(--cor-neon);
+      text-decoration: none;
+      font-size: 1.1em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .like-button:hover {
+      color: white;
+      text-shadow: 0 0 10px var(--cor-neon);
+    }
+
+    .like-icon {
+      margin-right: 5px;
+      font-size: 1.2em;
+      line-height: 1;
+    }
+
+    .like-count {
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
+
+    /* ---------------------------------- */
+    /* EMBEDS SOCIAIS (Símbolos e Capas) */
+    /* ---------------------------------- */
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .social-panel {
+      background-color: var(--cor-secundaria);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+      border: 1px solid rgba(57, 255, 20, 0.2);
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-panel:hover {
+      border-color: var(--cor-neon);
+      box-shadow: 0 0 25px rgba(57, 255, 20, 0.7);
+    }
+
+    .social-title {
+      font-family: var(--font-display);
+      color: var(--cor-neon);
+      margin: 5px 0 15px;
+      text-transform: uppercase;
+    }
+
+    /* ESTILO PARA O IFRAME DO YOUTUBE */
+    .social-iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      margin-bottom: 15px;
+      background-color: var(--cor-fundo);
+    }
+
+    /* ESTILO PARA O PLACEHOLDER (Div com Background/Capa) */
+    .social-placeholder {
+      width: 100%;
+      height: 250px;
+      margin-bottom: 15px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 1.5em;
+      font-family: var(--font-display);
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      border-radius: 5px;
+
+      /* Configuração para a Capa Real */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      text-shadow: 0 0 5px black;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* !!! SUBSTITUA OS LINKS ABAIXO PELOS LINKS DAS SUAS IMAGENS !!! */
+    /* ------------------------------------------------------------- */
+
+    /* INSTAGRAM */
+    .social-placeholder.instagram-bg {
+      /* LINK REAL DA IMAGEM DE CAPA DO SEU INSTAGRAM */
+      background-image: url('https://img.freepik.com/vetores-gratis/instagram-logo_1199-122.jpg?semt=ais_se_enriched&w=740&q=80');
+    }
+
+    /* TIKTOK */
+    .social-placeholder.tiktok-bg {
+      /* LINK REAL DA IMAGEM DE CAPA DO SEU TIKTOK */
+      background-image: url('https://static.vecteezy.com/ti/vetor-gratis/p1/6057996-tiktok-logo-on-transparent-background-gratis-vetor.jpg');
+    }
+
+    /* FACEBOOK */
+    .social-placeholder.facebook-bg {
+      /* LINK REAL DA IMAGEM DE CAPA DO SEU FACEBOOK */
+      background-image: url('https://img.freepik.com/fotos-premium/facebook-logotipo_1080029-107.jpg?semt=ais_se_enriched&w=740&q=80');
+    }
+
+    /* ---------------------------------- */
+    /* Botões de CTA Social */
+    /* ---------------------------------- */
+    .cta-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--cor-fundo);
+      color: var(--cor-neon);
+      padding: 10px 15px;
+      text-decoration: none;
+      border: 1px solid var(--cor-neon);
+      border-radius: 5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 0 5px var(--cor-neon);
+    }
+
+    .cta-button:hover {
+      background-color: var(--cor-neon);
+      color: var(--cor-fundo);
+      box-shadow: 0 0 15px var(--cor-neon);
+    }
+
+    .cta-button .icon {
+      margin-left: 8px;
+      font-size: 1.2em;
+    }
+
+    /* ---------------------------------- */
+    /* CONTATO (CTA Principal) */
+    /* ---------------------------------- */
+    .contact-section {
+      text-align: center;
+      background-color: var(--cor-secundaria);
+      border-top: 2px solid var(--cor-neon);
+      padding: 100px 0;
+    }
+
+    .contact-text {
+      font-size: 1.3em;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .main-cta-button {
+      display: inline-block;
+      font-family: var(--font-display);
+      background-color: var(--cor-neon);
+      color: var(--cor-fundo);
+      padding: 18px 40px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.4s ease;
+      border: 3px solid var(--cor-neon);
+      box-shadow: var(--sombra-neon);
+      animation: pulse-strong 2s infinite;
+    }
+
+    .main-cta-button:hover {
+      background-color: transparent;
+      color: var(--cor-neon);
+      box-shadow: 0 0 20px var(--cor-neon), 0 0 40px var(--cor-neon);
+    }
+
+    @keyframes pulse-strong {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.02);
+        opacity: 0.95;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ---------------------------------- */
+    /* FOOTER */
+    /* ---------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      background-color: var(--cor-fundo);
+      color: #444;
+      font-size: 0.9em;
+      border-top: 1px solid rgba(57, 255, 20, 0.1);
+      font-family: var(--font-text);
+    }
+
+    /* ---------------------------------- */
+    /* MEDIA QUERIES (RESPONSIVIDADE) */
+    /* ---------------------------------- */
+    @media (max-width: 900px) {
+      .hero-title {
+        font-size: 3em;
+      }
+
+      .bio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 2em;
+        letter-spacing: 2px;
+      }
+
+      .navbar {
+        flex-direction: column;
+      }
+
+      .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .nav-link {
+        margin: 5px 10px;
+        padding: 5px 10px;
+      }
+
+      .main-cta-button {
+        padding: 15px 25px;
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">JEMERSON LEVEL UP CODE</div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link">Home //</a></li>
+          <li><a href="#destaques" class="nav-link destaque-link">Destaques //</a></li>
+          <li><a href="#social" class="nav-link">Social //</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">RataoXJ6 <span class="neon-text">\\ JEMERSON LEVEL UP CODE</span></h1>
+      <h2 id="typed-text" class="hero-subtitle"></h2>
+
+      <div class="bio-grid">
+        <div class="bio-card" data-section="dev">
+          <h3 class="card-title">// DEVELOPER: CODE BASE</h3>
+          <p>Dominando a sintaxe para construir experiências digitais robustas, seguras e com design de alto impacto. Da
+            lógica do back-end ao front-end otimizado, transformo ideias complexas em projetos **Level Up** prontos para
+            o mercado.</p>
+        </div>
+        <div class="bio-card" data-section="gamer">
+          <h3 class="card-title">// RATAOXJ6: PLAYER STATUS</h3>
+          <p>Especialista em estratégia e com reflexos de código otimizado. Nas gameplays, cada movimento é calculado e
+            cada vitória é transmitida com a energia de quem está sempre pronto para o próximo desafio. Mais que jogar,
+            eu dou **Level Up** no seu entretenimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destaques" class="section">
+    <div class="container">
+      <h2 class="section-title">🔥 Destaques do Canal Gamer // Vídeos Otimizados</h2>
+      <div class="video-grid">
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/VBJZYrVFyvs?controls=0" title="Vídeo de Gameplay"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <h4 class="video-title">O Headshot Mais Rápido de 2024!</h4>
+          <div class="video-engagement">
+            <a href="https://www.youtube.com/watch?v=VBJZYrVFyvs" target="_blank" class="like-button">
+              <span class="like-icon">👍</span> Like
+            </a>
+            <span class="like-count">18.4K Likes</span>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO_2?controls=0" title="Melhor Build de Arma"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <h4 class="video-title">Análise de Build: Meta Atual</h4>
+          <div class="video-engagement">
+            <a href="[LINK DIRETO DO VÍDEO 2]" target="_blank" class="like-button">
+              <span class="like-icon">👍</span> Like
+            </a>
+            <span class="like-count">6.2K Likes</span>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO_3?controls=0" title="Guia Para Iniciantes"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <h4 class="video-title">Guia Completo para Iniciantes</h4>
+          <div class="video-engagement">
+            <a href="[LINK DIRETO DO VÍDEO 3]" target="_blank" class="like-button">
+              <span class="like-icon">👍</span> Like
+            </a>
+            <span class="like-count">3.1K Likes</span>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO_4?controls=0" title="Vídeo de Desafio"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <h4 class="video-title">Desafio: 1 Vida, 1 Vitória</h4>
+          <div class="video-engagement">
+            <a href="[LINK DIRETO DO VÍDEO 4]" target="_blank" class="like-button">
+              <span class="like-icon">👍</span> Like
+            </a>
+            <span class="like-count">12.9K Likes</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="social" class="section">
+    <div class="container">
+      <h2 class="section-title">🌐 social-grid  // Conectando o Universo</h2>
+      <div class="social-grid">
+
+        <div class="social-panel">
+          <h3 class="social-title">YouTube // Gameplay</h3>
+          <iframe class="social-iframe" src="https://www.youtube.com/embed/ID_DE_UM_VIDEO_RELEVANTE"
+            title="YouTube Feed" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <a href="https://youtube.com/channel/UCGkVGtjevT0BtBt2io2LMww?sub_confirmation=1" target="_blank"
+            class="cta-button">
+            <span class="button-text">Inscreva-se Agora</span>
+            <span class="icon">▶️</span>
+          </a>
+        </div>
+
+        <div class="social-panel">
+          <h3 class="social-title">Instagram // Fotos & Stories</h3>
+          <div class="social-placeholder instagram-bg">Ver Último Post</div>
+          <a href="https://instagram.com/_jemersonlm" target="_blank" class="cta-button">
+            <span class="button-text">Siga-me</span>
+            <span class="icon">📸</span>
+          </a>
+        </div>
+
+        <div class="social-panel">
+          <h3 class="social-title">TikTok // Cortes Virais</h3>
+          <div class="social-placeholder tiktok-bg">Ver Vídeos Curtos</div>
+          <a href="https://www.tiktok.com/@jemersonmotovlo?lang=pt-BR" target="_blank" class="cta-button">
+            <span class="button-text">Assista Mais</span>
+            <span class="icon">🎵</span>
+          </a>
+        </div>
+
+        <div class="social-panel">
+          <h3 class="social-title">Facebook // Comunidade</h3>
+          <div class="social-placeholder facebook-bg">Conecte-se</div>
+          <a href="https://www.facebook.com/jemerson.messias" target="_blank" class="cta-button">
+            <span class="button-text">Meu Perfil</span>
+            <span class="icon">f</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">🚀 Ready for Level Up? // Contrate o Developer</h2>
+      <p class="contact-text">Seu próximo projeto precisa de lógica impecável e design futurista? Clique abaixo para
+        iniciarmos a comunicação via WhatsApp e definirmos o escopo.</p>
+
+      <a href="https://wa.me/5534974000096?text=Ol%C3%A1%2C%20Jemerson%20Level%20Up%20Code.%20Vi%20seu%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20um%20projeto%20web."
+        target="_blank" class="main-cta-button">
+        [ CONTRATE-ME AGORA ] <span class="icon">💼
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Jemerson Level Up Code. Optimized by Code Logic. // RataoXJ6</p>
+  </footer>
+
+  <script>
+    // --- EFEITO DE MÁQUINA DE ESCREVER (TERMINAL) ---
+    const textElement = document.getElementById('typed-text');
+    const textToType = "// CODIFICANDO PROJETOS. LEVEL UP EM CADA FRAME. //";
+    let charIndex = 0;
+    const typingSpeed = 75; // Milissegundos por caractere
+
+    function typeText() {
+      if (charIndex < textToType.length) {
+        textElement.textContent += textToType.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeText, typingSpeed);
+      } else {
+        textElement.style.borderRight = 'none';
+      }
+    }
+
+    // Configura o cursor piscante no início
+    textElement.style.borderRight = `3px solid var(--cor-neon)`;
+    textElement.style.animation = `blink .75s step-end infinite`;
+
+    // Inicia o efeito 
+    setTimeout(typeText, 500); 
+  </script>
+</body>
+
+</html>
